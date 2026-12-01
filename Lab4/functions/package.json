@@ -1,0 +1,18 @@
+{
+  "name": "lab4-notification-sender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firestore listener and local Firebase Admin FCM sender for Lab 4",
+  "main": "local-sender.js",
+  "scripts": {
+    "start": "node local-sender.js",
+    "add-note": "node add-note.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.1"
+  }
+}

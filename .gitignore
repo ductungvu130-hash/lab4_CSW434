@@ -1,0 +1,33 @@
+# Private credentials and machine configuration
+.env
+.env.*
+**/.env
+**/.env.*
+**/google-services.json
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+.aws/
+.agents/
+.codex/
+
+# Installed dependencies, generated builds and emulator disks
+**/node_modules/
+**/artifacts/
+**/submission/
+**/build/
+**/.gradle/
+**/.cxx/
+**/.kotlin/
+**/__pycache__/
+**/*.pyc
+**/local.properties
+**/coverage/
+*.log
+Thumbs.db
+.DS_Store
+
+# Lab4/.gitignore contains the remaining React Native platform rules.

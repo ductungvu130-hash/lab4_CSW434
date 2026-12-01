@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shared classroom demo; expires on 31 December 2026 (UTC).
+    // Replace the deadline for a later lab session and publish again.
+    match /notes/{noteId} {
+      function labIsOpen() { return request.time < timestamp.date(2026, 12, 31); }
+      allow read, delete: if labIsOpen();
+      allow create: if labIsOpen()
+        && request.resource.data.keys().hasOnly(['text', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+    }
+  }
+}
